@@ -1,4 +1,6 @@
-﻿namespace Dsw2026Ej5.Views;
+﻿using Dsw2026Ej5.Domain;
+
+namespace Dsw2026Ej5.Views;
 
 public class ConsoleView
 {
@@ -26,7 +28,7 @@ public class ConsoleView
             }
             else if (opcion == "2")
             {
-                Console.WriteLine("Agregando vehículo...");
+                AgregarVehiculo();
             }
         }
         while (opcion != "3");
@@ -60,6 +62,40 @@ public class ConsoleView
         {
             Console.Write("-");
         }
+    }
+
+    private static void AgregarVehiculo()
+    {
+        LimpiarPantalla();
+        DibujarLinea();
+        CentrarTexto("Registro de Nuevo Vehículo", out int _);
+        DibujarLinea();
+
+        Console.Write("Ingrese Patente: ");
+        string patente = Console.ReadLine() ?? "AAA000";
+
+        Console.Write("Ingrese Modelo: ");
+        string modelo = Console.ReadLine() ?? "Genérico";
+
+        Console.Write("Tipo (1. Electrico / 2. Combustible): ");
+        string tipoOp = Console.ReadLine() ?? "1";
+
+        Vehiculo vehiculoDominio;
+        if (tipoOp == "1")
+        {
+            vehiculoDominio = new VehiculoElectrico(patente, "Marca", modelo, 2024, 1000, null, 15);
+        }
+        else
+        {
+            vehiculoDominio = new VehiculoCombustible(patente, "Marca", modelo, 2024, 1000, null, 10, 1);
+        }
+
+        var nuevoVehiculo = new VehiculoViewModel(vehiculoDominio);
+        _vehiculos.Add(nuevoVehiculo);
+
+        Console.WriteLine("\n✅ Vehículo agregado a la lista local.");
+        Console.WriteLine("Presione una tecla para volver...");
+        Console.ReadKey();
     }
 
     private static void ListarVehiculos()

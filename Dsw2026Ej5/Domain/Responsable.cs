@@ -11,7 +11,7 @@ public class Responsable
     private string telefono;
 
     public Responsable(string nombre, string documento, string telefono)
-    {
+    {   
         this.nombre = nombre;
         this.documento = documento;
         this.telefono = telefono;

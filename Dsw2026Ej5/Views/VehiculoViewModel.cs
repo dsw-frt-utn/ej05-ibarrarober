@@ -23,7 +23,7 @@ public class VehiculoViewModel
         this.patente = vehiculo.GetPatente();
         this.vehiculo = vehiculo.ToString();
         this.tipo = vehiculo.GetTipo().ToString();
-        this.sucursal = vehiculo.GetSucursal().GetCodigo();
+        this.sucursal = vehiculo.GetSucursal()?.GetCodigo()?? "Sin sucursal";
         this.capacidadCarga = vehiculo.GetCapacidadCarga();
         this.anio = vehiculo.GetAnio();
         this.kmPorLitro = vehiculo is VehiculoCombustible combustible ? combustible.GetKilometrosPorLitro() : 0;
