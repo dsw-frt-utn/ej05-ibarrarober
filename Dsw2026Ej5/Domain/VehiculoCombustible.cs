@@ -28,6 +28,7 @@ public class VehiculoCombustible: Vehiculo
 
     public override double CalcularConsumo(double kilometros)
     {
-        return kilometros * kilometrosPorLitro;
+        if (kilometrosPorLitro <= 0) return litrosExtra;
+        return (kilometros / kilometrosPorLitro) + litrosExtra;
     }
 }
